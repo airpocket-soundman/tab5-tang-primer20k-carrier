@@ -1,7 +1,7 @@
 {
   "date": "2026-11-06",
   "method": "Official LCSC EasyEDA footprint fitted to the KiCad footprint by numbered pad centroids: quarter-turn rotation (CCW, y up) + least-squares translation; CPL Mid X/Y is the LCSC footprint origin in Gerber-plot coordinates (X=x_kicad-2, Y=79-y_kicad). Pad numbers whose pad count differs between the two footprints are left out of the fit (SOT-223 tab). For polarised parts whose EasyEDA symbol pin names show the pad numbers are electrically swapped against the KiCad netlist, the fit uses the function-matched pads (pad_matching=function; number_match_alternative keeps the r4-style result). Physical PCB unchanged. Supplier preview remains the final check.",
-  "board_sha256": "4b2f979c8d1d5ad8a8fa65a76562485464b55d4663c87e67518989f022640fad",
+  "board_sha256": "beb2a9a31ee03102f5c018f24cbbaf76c8a6b5b9e0d33b3eb7d942e8af928f78",
   "r4_reproduction": {
     "compared": 101,
     "position_and_angle_ok": 90,
@@ -2245,5 +2245,6 @@
       "pad_matching": "number",
       "pads_fitted": 4
     }
-  }
+  },
+  "note_2026_12_10": "R28 moved +3.4mm X (JLCPCB DFM, J4 interference). CPL updated for R28 only by the file transform; other parts keep the fit computed for board 4b2f979c. make_cpl.py was not re-run (LCSC footprint cache absent)."
 }

@@ -11,3 +11,8 @@ predate the R28 move, and fabricating from un-refilled fills would short R28 pin
 This environment has no KiCad (the board file is KiCad 10 format, version 20260206), so the
 gerbers could not be regenerated here. jlc-bom.csv is unchanged; jlc-cpl.csv already carries
 the new R28 position (102.600000, 68.800000).
+
+UPDATE 2026-12-10: Regenerated. The fix was applied to full/design/kicad/tab5-fpga-carrier-r5l.kicad_pcb
+(zones refilled with KiCad 10, DRC 0 violations / 0 unconnected), and order/ was re-exported
+(gerbers.zip, kicad-position.csv, connectivity.d356, jlc-cpl.csv, order-profile.json); check_order.py passes.
+Use order/ for re-ordering. The gerbers.zip in THIS folder is still the old pre-fix export.
