@@ -1,0 +1,13 @@
+WARNING — gerbers.zip in this folder is the ORIGINAL (pre-fix) export, kept for reference only.
+It does NOT contain the R28 relocation and must NOT be used for fabrication or re-ordering.
+
+Before re-ordering, re-export the order data from the fixed file
+  tab5-fpga-carrier-r5l.kicad_pcb
+using KiCad 10 and the repo procedure (spark/usb-jtag-r5-loadsw/order/README.md "再生成":
+order/gen/export_order.py -> make_order_bom.py -> make_cpl.py -> check_order.py -> make_order_profile.py).
+The export must include a zone refill: the GND zone filled polygons stored in the .kicad_pcb
+predate the R28 move, and fabricating from un-refilled fills would short R28 pin 1 to the GND pour.
+
+This environment has no KiCad (the board file is KiCad 10 format, version 20260206), so the
+gerbers could not be regenerated here. jlc-bom.csv is unchanged; jlc-cpl.csv already carries
+the new R28 position (102.600000, 68.800000).
