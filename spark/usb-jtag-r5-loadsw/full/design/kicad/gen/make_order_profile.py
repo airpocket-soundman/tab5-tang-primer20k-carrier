@@ -1,14 +1,16 @@
 """r5l: write order/order-profile.json with the file hashes (normal python). Run after export_order.py,
 make_order_bom.py and make_cpl.py, and after check_order.py has passed."""
-import hashlib, json
+import csv, hashlib, json
 from pathlib import Path
 H = Path(__file__).resolve().parents[1]
 ORDER = H.parents[2] / 'order'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 pcb = H / 'tab5-fpga-carrier-r5l.kicad_pcb'
+bom = list(csv.DictReader((ORDER / 'jlc-bom.csv').open(encoding='utf8')))
+bom_refs = [r for row in bom for r in row['Designator'].split(',')]
 profile = {
     'revision': 'r5l: USB-JTAG manual mode, SW4 slide switch replaces JP2+JP4, JP1 1x3',
-    'date': '2026-11-06',
+    'date': '2026-12-10',
     'status': 'ORDER CANDIDATE for a PoC. Not ordered. Not hardware-verified. Not a release (see README.md).',
     'board': {
         'dimensions_mm': [125, 78], 'layers': 4, 'material': 'FR-4', 'stackup': 'JLC04161H-7628',
@@ -18,7 +20,7 @@ profile = {
     },
     'assembly': {
         'SMT_side': 'top only',
-        'pcba_designators': 134, 'pcba_bom_rows': 54,
+        'pcba_designators': len(bom_refs), 'pcba_bom_rows': len(bom),
         'manual_not_in_pcba': ['J3 (2x15 header, bottom side, LCSC C56496)', 'H1-H6 mounting holes'],
         'not_fitted_DNP': ['R4', 'R17', 'R18', 'R25', 'C8', 'C9', 'J6', 'J7', 'J8'],
         'through_hole_candidates_in_pcba_files': {

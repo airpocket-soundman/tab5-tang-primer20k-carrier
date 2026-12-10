@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.6*%
-%TF.CreationDate,2026-12-10T08:52:56+09:00*%
+%TF.CreationDate,2026-12-10T10:27:37+09:00*%
 %TF.ProjectId,tab5-fpga-carrier-r5l,74616235-2d66-4706-9761-2d6361727269,r5 USB-JTAG ENGINEERING / NOT FOR FABRICATION*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-10 08:52:56*
+G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-10 10:27:37*
 %MOMM*%
 %LPD*%
 G01*
