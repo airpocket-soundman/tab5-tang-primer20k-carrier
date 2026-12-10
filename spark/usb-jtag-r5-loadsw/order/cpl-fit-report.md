@@ -1,6 +1,6 @@
 # r5l CPL 補正レポート (JLCPCB 部品配置 / LCSC 公式フットプリント座標)
 
-- 作成日: 2026-12-10  /  基板SHA256(LF正規化): `b1ad4126f9ab737b99546416656fd16f8f4777b7fed4fc9e91ee8e774c65c15e`
+- 作成日: 2026-12-10  /  基板SHA256(LF正規化): `c467c1aebe1e459d2ea5939eb34c0537e89e83b2108ca2f4dd0058925e2d65df`
 - 生成: `spark/usb-jtag-r5-loadsw/full/design/kicad/gen/make_cpl.py`(EasyEDA取得物は第三者データのためリポジトリ外のキャッシュ。キャッシュがあればネットワーク不要)
 - 対象: 145 部品(DNP・LCSC空欄・J3・H1-H6を除外)。すべて上面。裏面の実装対象部品なし(裏面はJ3のみで対象外)。
 
