@@ -5,7 +5,7 @@ import csv, json, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent
 R = H.parents[1]
-REFS = "J4 J5 JP1 JP3 Q1 Q2 Q3 Q4 Q5 Q7 Q8 Q11 Q12 Q13 Q14 Q15 U1 U3 U4 U5 U6 U7 U8 U9 U10 U19".split()
+REFS = "J2 J4 J5 JP1 JP3 Q1 Q2 Q3 Q4 Q5 Q7 Q8 Q11 Q12 Q13 Q14 Q15 U1 U3 U4 U5 U6 U7 U8 U9 U10 U19".split()
 pl = json.loads((R / 'order/placement-corrections.json').read_text(encoding='utf8'))['placements']
 lcsc = {}
 for row in csv.DictReader((R / 'order/jlc-bom.csv').open(encoding='utf-8-sig')):

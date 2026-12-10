@@ -10,9 +10,13 @@ def clean(n): return '' if n.startswith('unconnected') else n
 kic = collections.defaultdict(set)
 for ref, num, net, x, y in K['pads']:
     kic[(ref, num)].add(clean(net))
+# J2: the LCSC footprint merges stacked pads (one pad for two KiCad numbers) and numbers the four shell slots 1-4
+J2 = {'A1B12': ('A1', 'B12'), 'B1A12': ('B1', 'A12'), 'B4A9': ('B4', 'A9'), 'A4B9': ('A4', 'B9'),
+      '1': ('SH',), '2': ('SH',), '3': ('SH',), '4': ('SH',)}
 eda = collections.defaultdict(set)
 for p in G['pads']:
-    eda[(p[0], RENAME.get((p[0], p[1]), p[1]))].add(clean(p[2]))
+    for num in (J2.get(p[1], (p[1],)) if p[0] == 'J2' else (RENAME.get((p[0], p[1]), p[1]),)):
+        eda[(p[0], num)].add(clean(p[2]))
 bad = []
 for key, nets in kic.items():
     if not key[1] or not any(nets): continue

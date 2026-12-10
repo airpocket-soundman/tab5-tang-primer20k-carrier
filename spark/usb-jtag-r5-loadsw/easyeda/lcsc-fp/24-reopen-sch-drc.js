@@ -1,0 +1,13 @@
+const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo();
+let tab=await eda.dmt_EditorControl.openDocument(pages[0].uuid);
+await new Promise(r=>setTimeout(r,1500));
+await eda.sch_Document.save();
+const closed=await eda.dmt_EditorControl.closeDocument(tab);
+await new Promise(r=>setTimeout(r,2000));
+tab=await eda.dmt_EditorControl.openDocument(pages[0].uuid);
+await new Promise(r=>setTimeout(r,5000));
+const drc=await eda.sch_Drc.check(true,false,true);
+const miss=drc.filter(x=>x.rule==="MISSFOOTPRINT");
+const comps=await eda.sch_PrimitiveComponent.getAll();
+const show=["C2","C3","C1","D1","R30","H1"].map(d=>{const c=comps.find(x=>x.getState_Designator()===d);return {d,id:c.getState_PrimitiveId(),fp:c.getState_Footprint(),flag:miss.some(m=>(m.primitives||[]).some(p=>p.primitiveId===c.getState_PrimitiveId()))};});
+return {closed,miss:miss.length,show,sample:miss.slice(0,1)};

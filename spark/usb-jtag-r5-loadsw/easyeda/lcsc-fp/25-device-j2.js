@@ -1,0 +1,11 @@
+const W="C:/Users/yamashita_y00031/Documents/EasyEDA-Pro/r5l-work/";
+const D=JSON.parse(await (await eda.sys_FileSystem.readFileFromFileSystem(W+"devices.json")).text());
+const r=await eda.lib_Device.getByLcscIds("C165948");
+const d=Array.isArray(r)?r[0]:r;
+D.C165948={name:d.name,uuid:d.uuid,libraryUuid:d.libraryUuid,footprint:d.footprint,footprintName:d.footprintName};
+await eda.sys_FileSystem.saveFileToFileSystem(W+"devices.json",new Blob([JSON.stringify(D)],{type:"application/json"}),undefined,true);
+await eda.dmt_EditorControl.openDocument("52caa9452ee66dee");
+await new Promise(r=>setTimeout(r,2000));
+const old=(await eda.pcb_PrimitiveComponent.getAll()).find(c=>c.getState_Designator()==="J2");
+const pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(old.getState_PrimitiveId());
+return {dev:D.C165948,old:{x:old.getState_X(),y:old.getState_Y(),rot:old.getState_Rotation()},pins:pins.map(p=>[p.getState_PadNumber(),p.getState_Net()||"",Math.round(p.getState_X()),Math.round(p.getState_Y())])};

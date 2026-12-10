@@ -51,9 +51,9 @@ JLCPCB指摘対応（R28の移動、C1・C7の「+」シルク）を反映した
 
 `.epro2` と `final-checks.json` はこの取り込みで更新。LCSC部品番号の紐付けは、引き続き未実施（BOMは `order/jlc-bom.csv` が正）。取り込み版であり、EasyEDAネイティブ設計ではない。
 
-## LCSCフットプリントへの差し替え（2026-12-10、26部品）
+## LCSCフットプリントへの差し替えとエラー修正（2026-12-10）
 
-回転がずれていた26部品をLCSC公式フットプリントへ差し替えた。手順と照合結果は `lcsc-fp/README.md`。`.epro2`、`final-checks.json`、`order-easyeda/` はこの状態に更新した（EasyEDA Pro 4.1.128で書き出し）。基板DRC違反0、回転とBOMは発注データと一致。回路図DRCはV4で致命的76件（MISSFOOTPRINT、差し替え前の版でも同じ）が残る。
+27部品（回転がずれていた26部品とJ2）をLCSC公式フットプリントへ差し替え、回路図のフットプリント紐付けを直し、向きのシルク印23個を追加した。手順と照合結果は `lcsc-fp/README.md`。`.epro2`、`final-checks.json`、`order-easyeda/` はこの状態に更新した（EasyEDA Pro 4.1.128）。**基板DRC違反0、回路図DRCエラー0（警告27）**、座標とBOMは発注データと一致。下の「未了・制約」の1は、これで解消した。
 
 ## 未了・制約
 

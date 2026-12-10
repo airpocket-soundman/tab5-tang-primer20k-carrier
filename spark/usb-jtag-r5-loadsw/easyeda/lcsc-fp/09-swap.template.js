@@ -21,11 +21,12 @@ for(const ref of REFS){
   if(!c||dist(c)>30){const near=[...oldPins].sort((a,b)=>dist(a)-dist(b))[0];
    if(near&&dist(near)<=30){c=near;how="position";problems.push(["by-position",n,"->old "+near.n,near.net,+dist(near).toFixed(1)]);}
    else{problems.push(["no-match",n,c?+dist(c).toFixed(1):null]);c=null;}}
-  if(c){c.used=true;maxDist=Math.max(maxDist,dist(c));plan.push({p,net:c.net,n,how});}}
+  if(c){c.used=true;for(const o of oldPins)if(o.net===c.net&&dist(o)<=8)o.used=true;maxDist=Math.max(maxDist,dist(c));plan.push({p,net:c.net,n,how});}}
  const lost=oldPins.filter(o=>!o.used&&o.net).map(o=>[o.n,o.net]);
  /* Pads that only differ in name, reviewed after the dry run: J4 mounting pads MP=205/206 (GND), J5 shield SH=20 (GND),
     U3 tab 2=4 (+3V3 = output of the TLV1117). Any other position-only match blocks the swap. */
- const ALLOW={J4:{"205":"GND","206":"GND"},J5:{"20":"GND"},U3:{"4":"+3V3"}};
+ /* J2 (USB-C): the LCSC footprint merges the stacked pads (A1B12 etc.) and numbers the four shell slots 1-4. */
+ const ALLOW={J2:{A1B12:"GND",B1A12:"GND",B4A9:"VBUS_PD",A4B9:"VBUS_PD","1":"GND","2":"GND","3":"GND","4":"GND"},J4:{"205":"GND","206":"GND"},J5:{"20":"GND"},U3:{"4":"+3V3"}};
  const unreviewed=problems.filter(q=>q[0]==="by-position"&&!((ALLOW[ref]||{})[q[1]]===q[3]));
  const hard=problems.filter(q=>q[0]==="no-match"&&oldPins.some(o=>o.n===q[1]&&o.net)).length>0||lost.length>0||unreviewed.length>0;
  const r={newPads:pins.length,oldPads:oldPins.length,maxDistMil:+maxDist.toFixed(1),problems:problems.slice(0,8),problemCount:problems.length,lost:lost.slice(0,8),lostCount:lost.length};
