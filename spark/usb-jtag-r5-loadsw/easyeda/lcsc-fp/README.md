@@ -17,6 +17,15 @@
 - **J2、J4、J5、U3の回路図側は、KiCadのフットプリントのまま**（`30-keep-kicad-on-sch.js`）。LCSC側はパッド名が記号と違い、PIN2PADエラーや、更新時のネット欠落になるため。基板側はLCSC。
 - **向きの印:** KiCadに追加した23個を、上面シルクの塗りつぶし図形で追加した（`make_marks.py`、`26-add-marks.js`）。
 
+## 回路図の電源短絡の修正と、発注データ化（同日）
+
+- **回路図で GND、+5V、VIN、VBUS_PD など8つの電源が1つのネットになっていた。** KiCadの PWR_FLAG が、同じ名前「power_PWR_FLAG」の電源記号として取り込まれたため。取り込んだ時点からあった不具合で、基板側の照合しかしていなかったので見逃していた。PWR_FLAGを削除し、電源記号をEasyEDA標準のネットフラグに置き換えた（`34`〜`37`）。回路図のネットリストはKiCadと一致（`32-netlist.js`、`verify_sch_nets.py`）。
+- **銅ベタと他の配線の間隔**を0.127mmから0.254mm（KiCadは0.25mm）に変え、作り直した（`40-pour-clearance.js`）。
+- 30秒を超えるスクリプトは `run_long.py` で実行する。
+- 発注データ：`41-reopen-drc-export.js` → `12-export-geometry.js` → `make_easyeda_order.py`。検査は `check_gerber.py`、`check_holes.py`、`check_maskdam.py`、`cmp_drill.py`、`gap_exact.py`（結果は `../order-easyeda/README.md`）。
+
+下の表の「回路図DRC」は、この修正後はエラー0、警告12。
+
 ## 照合結果（上の修正の後）
 
 | 完了条件 | 結果 |
@@ -30,6 +39,6 @@
 ## 注意
 
 - **EasyEDAで「回路図から基板を更新」は実行しないこと。** J2、J4、J5、U3は回路図側がKiCadのフットプリントなので、基板が元に戻る。
-- EasyEDA版の銅箔は、上の引き直しの分だけKiCad正本と異なる。**製造の正はKiCad（`order/`）。**
+- EasyEDA版の銅箔は、上の引き直しと銅ベタの分だけKiCad正本と異なる。**設計の正はKiCad。** 発注はKiCad版（`order/`）を基本とし、EasyEDA版（`../order-easyeda/`）も使える。
 - EasyEDA Pro 4 は、APIから読み書きできる場所が `Documents/EasyEDA-Pro` の下に限られる。作業ファイルはそこ（`r5l-work/`）に置いた。スクリプト内のパスとプロジェクトUUIDは、このPCの値。
 - 実機は未検証。
