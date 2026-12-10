@@ -1,0 +1,10 @@
+await eda.dmt_EditorControl.openDocument("30968987fbc1647d");
+await new Promise(r=>setTimeout(r,4000));
+const all=await eda.sch_PrimitiveComponent.getAll();
+const c=all.find(x=>x.getState_Designator()==="Q4");
+const before=c.getState_Footprint?.();
+const m=await eda.sch_PrimitiveComponent.modify(c.getState_PrimitiveId(),{footprint:{uuid:"18f92042a8ba46109ed61a02a6753de7",libraryUuid:"0819f05c4eef4c71ace90d822a990e87"}});
+const after=m?.getState_Footprint?.();
+const sup=m&&[m.getState_Supplier?.(),m.getState_SupplierId?.(),m.getState_Designator?.(),m.getState_UniqueId?.()];
+const saved=await eda.sch_Document.save();
+return {before,after,sup,saved};

@@ -8,4 +8,6 @@
 |---|---|---|
 | `r5l-easyeda-gerber.zip` | ガーバー4層、マスク、シルク、ペースト、外形、ドリル | 基板DRC違反0、部品・ビア・ネット・パッドごとのネットがKiCadと一致（形状の比較はしていない） |
 | `r5l-easyeda-bom.csv`（UTF-16、タブ区切り） | BOM（Supplier=LCSC、Supplier Part） | PCBA 145部品のLCSC番号が `jlc-bom.csv` と全一致 |
-| `r5l-easyeda-pnp.csv`（UTF-16、タブ区切り） | 部品座標 | 位置はKiCadと原点差(2, −79)で一致。**回転は26部品で `jlc-cpl.csv` と違う**（EasyEDAはKiCadのフットプリント基準のままで、LCSCフットプリントへの当てはめをしていない）。このまま使うと、トランジスタやICが回転して載る |
+| `r5l-easyeda-pnp.csv`（UTF-16、タブ区切り） | 部品座標 | 26部品をLCSCフットプリントへ差し替えた後の出力（`../lcsc-fp/README.md`）。原点は基板左下で `jlc-cpl.csv` と同じ。回転は145部品すべて一致。位置はJ2だけ0.073mm差、他は0.05mm以内 |
+
+差し替え後のガーバーは、配線の一部がKiCad正本と異なる（EasyEDA版だけ引き直した）。ガーバーのZIPはリポジトリに含めていない（`.gitignore` の `*.zip`）。

@@ -1,0 +1,17 @@
+const base="C:/Users/yamashita_y00031/Documents/EasyEDA-Pro/r5l-work/";
+const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo();
+await eda.dmt_EditorControl.openDocument(pages[0].uuid);
+await new Promise(r=>setTimeout(r,3000));
+const schDrc=await eda.sch_Drc.check(true,false,true);
+await eda.dmt_EditorControl.openDocument("52caa9452ee66dee");
+await new Promise(r=>setTimeout(r,3000));
+const pcbDrc=await eda.pcb_Drc.check(true,false,true);
+const comps=await eda.pcb_PrimitiveComponent.getAll();
+const lines=await eda.pcb_PrimitiveLine.getAll();
+const vias=await eda.pcb_PrimitiveVia.getAll();
+const nets=await eda.pcb_Net.getAllNetsName();
+await eda.pcb_Document.save();
+const file=await eda.sys_FileManager.getProjectFile("spark-r5l-loadsw-kicad-import",undefined,"epro2");
+if(!file)throw Error("No project file");
+const saved=await eda.sys_FileSystem.saveFileToFileSystem(base+"spark-r5l-loadsw-lcsc-fp.epro2",file,undefined,true);
+return {editorVersion:await eda.sys_Environment.getEditorCurrentVersion(),components:comps.length,lines:lines.length,vias:vias.length,nets:nets.length,pcbDrcEntries:pcbDrc.length,schDrc,size:file.size,saved};

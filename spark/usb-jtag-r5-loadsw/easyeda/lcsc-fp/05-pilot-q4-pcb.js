@@ -1,0 +1,13 @@
+const W="C:/Users/yamashita_y00031/Documents/EasyEDA-Pro/r5l-work/";
+const read=async n=>JSON.parse(await (await eda.sys_FileSystem.readFileFromFileSystem(W+n)).text());
+const T=await read("targets.json");const D=await read("devices.json");
+const ref="Q4",t=T[ref],d=D[t.lcsc];
+await eda.dmt_EditorControl.openDocument("52caa9452ee66dee");
+await new Promise(r=>setTimeout(r,4000));
+const old=(await eda.pcb_PrimitiveComponent.getAll()).find(c=>c.getState_Designator()===ref);
+const oldPins=(await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(old.getState_PrimitiveId())).map(p=>({n:String(p.getState_PadNumber()),net:p.getState_Net()||"",x:p.getState_X(),y:p.getState_Y()}));
+const made=await eda.pcb_PrimitiveComponent.create({libraryUuid:d.libraryUuid,uuid:d.uuid},old.getState_Layer(),t.x,t.y,t.rot,false);
+if(!made)return {error:"create failed"};
+const id=made.getState_PrimitiveId();
+const pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);
+return {old:{x:old.getState_X(),y:old.getState_Y(),rot:old.getState_Rotation(),uid:old.getState_UniqueId?.()},oldPins,newId:id,newState:[made.getState_X(),made.getState_Y(),made.getState_Rotation()],newPins:pins.map(p=>({n:String(p.getState_PadNumber()),net:p.getState_Net()||"",x:+p.getState_X().toFixed(2),y:+p.getState_Y().toFixed(2),id:p.getState_PrimitiveId()}))};
