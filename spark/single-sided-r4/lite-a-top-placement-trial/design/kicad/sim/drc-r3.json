@@ -1,0 +1,260 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-26T13:56:37",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "tab5-fpga-carrier.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "配線 [VIN] ( B.Cu 上、長さ: 2.0000 mm )",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 40.0
+                    },
+                    "uuid": "54343aec-3092-4403-85bf-45687a02f7e2"
+                },
+                {
+                    "description": "配線 [VIN] ( B.Cu 上、長さ: 0.1414 mm )",
+                    "pos": {
+                        "x": 42.9,
+                        "y": 57.0
+                    },
+                    "uuid": "67295668-ce66-499f-90b8-430be58a8947"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "配線 [VIN] ( In2.Cu 上、長さ: 0.1414 mm )",
+                    "pos": {
+                        "x": 41.5,
+                        "y": 27.4
+                    },
+                    "uuid": "07b3f3c6-b710-4b33-a41f-e6e298982296"
+                },
+                {
+                    "description": "配線 [VIN] ( B.Cu 上、長さ: 2.0000 mm )",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 40.0
+                    },
+                    "uuid": "54343aec-3092-4403-85bf-45687a02f7e2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "フットプリント SW3",
+                    "pos": {
+                        "x": 33.5,
+                        "y": 6.5
+                    },
+                    "uuid": "0ab0f793-afb9-4665-a0d7-4076cdc52b89"
+                },
+                {
+                    "description": "フットプリント J1",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 15.0
+                    },
+                    "uuid": "0f47322e-5512-4edb-a758-0f9c0dcb1ee0"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "配線 [VIN] ( B.Cu 上、長さ: 2.0000 mm )",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 40.0
+                    },
+                    "uuid": "54343aec-3092-4403-85bf-45687a02f7e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "配線 [VIN] ( B.Cu 上、長さ: 0.1414 mm )",
+                    "pos": {
+                        "x": 42.9,
+                        "y": 57.0
+                    },
+                    "uuid": "67295668-ce66-499f-90b8-430be58a8947"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "配線 [VIN] ( In2.Cu 上、長さ: 0.1414 mm )",
+                    "pos": {
+                        "x": 41.5,
+                        "y": 27.4
+                    },
+                    "uuid": "07b3f3c6-b710-4b33-a41f-e6e298982296"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "配線 [VIN] ( In2.Cu 上、長さ: 0.1000 mm )",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 20.3
+                    },
+                    "uuid": "2e02eac9-79e0-4fc9-a3a0-400ee8e66619"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "ビア [VIN_OR] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 38.0
+                    },
+                    "uuid": "69ea5a3d-395b-47ef-be9f-fe79b59f940d"
+                },
+                {
+                    "description": "ビア [VIN_OR] (F.Cu - B.Cu 上)",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 38.0
+                    },
+                    "uuid": "83f19817-d7b7-4fef-a4f9-6909074b70f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "セグメント of J1 、F.Silkscreen 上",
+                    "pos": {
+                        "x": 29.2,
+                        "y": 10.4
+                    },
+                    "uuid": "ccc0ab02-d859-41bd-b296-6b556f939caa"
+                },
+                {
+                    "description": "パッド 5 [<no net>] - SW3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 33.5,
+                        "y": 10.0
+                    },
+                    "uuid": "95751abe-11e5-4b29-ba00-af0df270ec5e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "セグメント of J1 、F.Silkscreen 上",
+                    "pos": {
+                        "x": 29.2,
+                        "y": 10.4
+                    },
+                    "uuid": "ccc0ab02-d859-41bd-b296-6b556f939caa"
+                },
+                {
+                    "description": "パッド 6 [<no net>] - SW3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 10.0
+                    },
+                    "uuid": "b148890c-e587-4de1-97f1-8d822459b2d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "セグメント of J1 、F.Silkscreen 上",
+                    "pos": {
+                        "x": 29.2,
+                        "y": 10.4
+                    },
+                    "uuid": "ccc0ab02-d859-41bd-b296-6b556f939caa"
+                },
+                {
+                    "description": "パッド 4 [<no net>] - SW3 ( F.Cu 上)",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 10.0
+                    },
+                    "uuid": "b2fd6343-69fc-42c4-a1ad-ed3783879116"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
