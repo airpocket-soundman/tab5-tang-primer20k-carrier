@@ -31,7 +31,16 @@
 | Footprint_20230724.7z → footprint/ | KiCadフットプリント（DDR3 SODIMM） |
 | Dock_3713_Schematics.pdf / Dock_3714_Schematics.pdf | 公式Dock基板回路図（Coreの使われ方の参考。HDMI等） |
 
-未取得：`Sipeed Tang Primer 20K Datasheet V1.0.pdf`（10MB以上のファイルは配布サイト側で認証コード入力が必要なため、手動取得をお願いします。取得先 `01_Specification`）。
+2026-10-24追記：`Sipeed Tang Primer 20K Datasheet V1.0.pdf` は公式一覧で約1.02MBと確認でき、認証なしで取得した。`Sipeed_Tang_Primer_20K_Datasheet_V1.0.pdf` として保存済み。
+
+### 2026-10-24 シミュレーションレビュー用の追加資料
+
+- `gowin/DS102E_GW2A.pdf`、`gowin/UG289E_GPIO.pdf`：メーカー公式の速度・GPIO資料。
+- `hdmi/TI_SLLA414A.pdf`、`hdmi/JLCPCB_impedance.html`：公式の配線ガイドと積層表。
+- `parts/RClamp0524P_DOWO_C293965.pdf`：採用部品C293965に対応するDOWOのメーカー資料（LCSC経由）。Semtech品と区別する。端子6/7/9/10がNCである点に注意。
+- `tang-primer-20k/official-hdmi/`：Sipeed公式HDMI例の固定コミットから取得したRTL・CST・SDC・PLL。
+- 取得URL・SHA-256・失敗した取得の記録：`simulation-review-sources-2026-10-24.json`。
+- 判断と資料の使い分け：[PoCシミュレーション妥当性レビュー](../PoCシミュレーション_妥当性レビュー_2026-10-24.md)。
 
 ### SODIMM（Core側）から読み取れた電源・バンク情報
 - `+5V`：ピン4・6（Core入力）。`+3V3`：ピン22付近（Core側で生成）。
