@@ -1,5 +1,7 @@
 # Tab5 × Tang Primer 20K 接続キャリア基板
 
+最新のPC移行資料は[11月5日引継ぎ第3版](docs/引継ぎ_2026-11-05_第3版_PC移動.md)。昼間のMEM TX8/RX8実機成果とGPU TX8/RX20候補をmainへ統合した。[このPCの接続・試験準備](docs/GPU接続試験準備_2026-11-05.md)を参照。GPU TX8/RX20は実機検証待ち。
+
 M5Stack Tab5のM5-BusとTang Primer 20K Coreを接続する専用キャリア基板の設計リポジトリです。
 
 ## 状態
