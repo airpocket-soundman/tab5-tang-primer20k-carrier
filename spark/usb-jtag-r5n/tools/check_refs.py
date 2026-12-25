@@ -1,6 +1,7 @@
 """Free space around the moved part references, measured on the final Gerber files: distance from the ink of each reference
 to the nearest mask opening, hole (vias too) and other silkscreen ink, and size of the ink.
-usage: python check_refs.py GERBER.zip silkinfo.json refs.json"""
+usage: python check_refs.py GERBER.zip silkinfo.json refs.json
+Exit code 1 if a reference is closer than 0.1 mm to one of them or joined to other ink."""
 import json, sys, zipfile
 from pathlib import Path
 import numpy as np
@@ -39,3 +40,5 @@ for r in json.load(open(sys.argv[3])):
     bad += min(g) < .1 or touch
     print('%-4s rot %3d  ink height %.2f mm | to mask opening %.2f, hole %.2f, other silk %.2f mm%s' % (r, T[r][5], (ys[-1] - ys[0] + 1) * R, *g, ' JOINED' if touch else ''))
 print('closer than 0.1 mm or joined to other ink:', bad)
+print('RESULT', 'FAIL' if bad else 'PASS')
+raise SystemExit(1 if bad else 0)

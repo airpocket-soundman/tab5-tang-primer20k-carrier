@@ -5,12 +5,15 @@ OPEN nets (pads in separate copper groups): 0 {}
 SHORTS (different nets joined): 0 []
 different-net copper closer than 0.115 mm: 1 | smallest 0.038 [('F', 0.038, ['GND'], [], (87.2, 53.79))]
   of these below 0.100 mm: 1
+  of these with a net on both sides: 0
 copper to board edge, minimum (mm): 0.3
 top SMD pads 682 | without mask opening: 0 []
 parts with an SMD pad without paste: []
 vias 380 | vias with a mask opening at the centre: 10
+RESULT PASS
 == check_maskdam
 mask openings 779 | openings shared by different nets: 0 []
+RESULT PASS
 == gap_exact .gtl
 region edges 15218 | tracks 2133
 most common track-to-fill gaps (mm): [(0.254, 434), (0.253, 268), (0.257, 257), (0.252, 204), (0.255, 44), (0.055, 41), (0.03, 13), (0.293, 9)]

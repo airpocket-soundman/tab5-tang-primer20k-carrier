@@ -70,6 +70,11 @@ r5l は、SW4 (G-Switch SS-23D03-G080) の共通の足を4番と5番と仮定し
 - **r5m は EasyEDA が正で、KiCad 版は作っていない。** r5l までの KiCad のデータ (`../usb-jtag-r5-loadsw/full/`、`verify_design.py`) には、SW4 の誤りが残っている。r5l のデータで新しく発注しない。
 - EasyEDA で「回路図から基板を更新」は実行しない。J2、J4、J5、U3 のフットプリントが元に戻る。
 
+## 後から直した所 (2026-12-25)
+
+- 回路図の SW4 の Comment に残っていた r5l の誤った足の説明を、実物の足に直した (`../usb-jtag-r5n/tools/fix_sw4_comment.py`)。配線、基板、発注用のファイルは変えていない。
+- `check_gerber.py`、`check_holes.py`、`check_maskdam.py` は、不合格なら終了コード 1 で終わるようにした。
+
 ## 中身
 
 | 場所 | 内容 |

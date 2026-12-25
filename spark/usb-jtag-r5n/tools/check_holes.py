@@ -1,11 +1,14 @@
 """Annular ring of plated holes, copper clearance around non-plated holes, and wall between holes.
-usage: python check_holes.py GERBER.zip"""
+usage: python check_holes.py GERBER.zip
+Exit code 1 if a hole wall is under 0.3 mm, a ring under MIN_RING, or copper is closer than MIN_NPTH to a non-plated hole
+(not the 3.2 mm mounting holes, see below)."""
 import math, sys, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gerber_raster import Canvas, render
 from cmp_drill import load
 sys.stdout.reconfigure(encoding='utf8')
+MIN_RING, MIN_NPTH = 0.075, 0.2        # mm; rings are measured in steps of 0.01 (0.10 in the design reads as 0.08)
 z = zipfile.ZipFile(sys.argv[1])
 RES = 0.0125
 layers = {}
@@ -80,3 +83,7 @@ for c, key, d, p in npth_min:
 # 0.0 at the 3.2 mm mounting holes: EasyEDA flashes a copper disc of exactly the hole size, which the drill removes
 print('non-plated holes', sum(not h[0] for h in holes), '| smallest copper clearance per hole size (mm):', per_size)
 print('hole walls under 0.3 mm:', len(walls), sorted(walls)[:5])
+fail = [n for n, x in (('hole wall', walls), ('annular ring', ring_min[0][0] < MIN_RING),
+                       ('copper near a non-plated hole', [d for d, c in per_size.items() if c < MIN_NPTH and d != 3.2])) if x]
+print('RESULT', 'FAIL: ' + ', '.join(fail) if fail else 'PASS')
+raise SystemExit(1 if fail else 0)

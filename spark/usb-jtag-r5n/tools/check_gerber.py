@@ -4,6 +4,8 @@ usage: python check_gerber.py GERBER.zip geometry.json
   - shorts: pads of different nets that are connected
   - clearance: places where two different copper islands on a layer are closer than MIN_GAP
   - mask / paste openings over every top SMD pad, vias without mask opening, copper to board edge
+Exit code 1 if there is an open, a short, a pad without copper / mask opening / paste, two nets closer than MIN_GAP,
+or copper closer than MIN_EDGE to the board edge. Copper without any pad (fill slivers) is only reported.
 geometry.json comes from 12-export-geometry.js (EasyEDA data coordinates; Gerber = data - (2, -79))."""
 import json, sys, zipfile, math, collections
 from pathlib import Path
@@ -14,7 +16,7 @@ from gerber_raster import Canvas, render
 from cmp_drill import load as load_drill
 sys.stdout.reconfigure(encoding='utf8')
 
-RES, MIN_GAP = 0.0125, 0.115          # mm; the design rule is 0.127 (raster tolerance allowed)
+RES, MIN_GAP, MIN_EDGE = 0.0125, 0.115, 0.2          # mm; the design rule is 0.127 (raster tolerance allowed)
 OFF = (2.0, -79.0)
 z = zipfile.ZipFile(sys.argv[1])
 G = json.load(open(sys.argv[2], encoding='utf8'))
@@ -171,6 +173,8 @@ for (k, a, b), gap in close.items():
 bad.sort(key=lambda t: t[1])
 print('different-net copper closer than %.3f mm:' % MIN_GAP, len(bad), '| smallest', float(bad[0][1]) if bad else None, [(b[0], float(b[1]), b[2], b[3], b[4]) for b in bad[:5]])
 print('  of these below 0.100 mm:', sum(1 for b in bad if b[1] < 0.100))
+two_nets = [b for b in bad if b[2] and b[3]]
+print('  of these with a net on both sides:', len(two_nets))
 
 # copper to board edge (outline is the 125 x 78 mm rectangle with rounded corners)
 edge = min(min(np.nonzero(a)[1].min() * RES - 0.5, 125 - (np.nonzero(a)[1].max() * RES - 0.5),
@@ -192,3 +196,7 @@ print('top SMD pads', len(smd), '| without mask opening:', len(nomask), nomask[:
 print('parts with an SMD pad without paste:', nopaste)
 vias_open = sum(1 for v in G['vias'] if frac(mask, v[2] - OFF[0], v[3] - OFF[1]) > 0.5)
 print('vias', len(G['vias']), '| vias with a mask opening at the centre:', vias_open)
+fail = [n for n, x in (('open', opens), ('short', shorts), ('pad without copper', missing), ('two nets too close', two_nets), ('no mask opening', nomask),
+                       ('no paste', nopaste), ('copper near the board edge', edge < MIN_EDGE)) if x]
+print('RESULT', 'FAIL: ' + ', '.join(fail) if fail else 'PASS')
+raise SystemExit(1 if fail else 0)
