@@ -1,5 +1,7 @@
 # EasyEDA Pro 版の発注データ（r5l、JLCPCB）
 
+> **注意 (2026-12-26): r5l を新しく発注しない。** 実物の SW4 は共通の足が3番と6番で、r5l の配線 (4番と5番が共通の前提) は誤り。RUN では 12V から起動しない。このフォルダーの `gerbers.zip` も、誤った配線のまま。直した版は [r5n](../../../usb-jtag-r5n/README.md) (未製作。経緯は [r5m](../../../usb-jtag-r5m/README.md))。
+
 2026-12-10。`../spark-r5l-loadsw-kicad-import.epro2`（EasyEDA Pro 4.1.128）の基板から書き出した。**実機は未検証。** JLCPCBへのアップロードとプレビュー確認も、まだしていない。
 
 | 用途 | ファイル |
