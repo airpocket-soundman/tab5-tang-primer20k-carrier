@@ -1,0 +1,11 @@
+PASS board = schematic: 761 schematic pins, 635 with a net, mismatches 0 []
+PASS board-only mechanical pads J1.3 and J4.MP are GND
+PASS the r5l wiring is rejected by the real contact model: RUN: RUN switch False, PGM switch False, CFG1 to GND False; RUN: SW_RUN and SW_PGM joined
+PASS r5m SW4: RUN -> RUN switch only + CFG1 low, OFF -> none, PGM -> PGM switch only + CFG1 open []
+PASS same result from the schematic nets []
+PASS SW4 carries no power net
+PASS pads with another net: SW4.3, SW4.3, SW4.4, SW4.4, SW4.5, SW4.5, SW4.6, SW4.6
+PASS parts moved: D5, D6, D7, D8, R42, R43, R44, R45
+PASS LED0-3 in one line, same direction, 4.0 mm pitch: [(62.5, -3, 0, 1), (66.5, -3, 0, 1), (70.5, -3, 0, 1), (74.5, -3, 0, 1)]
+PASS nets with changed tracks/vias (removed, added): {'F_LED0': (4, 4), 'F_LED1': (10, 4), 'F_LED2': (2, 2), 'F_LED3': (1, 2), 'GND': (14, 8), 'LED0_A': (10, 1), 'LED1_A': (14, 1), 'LED2_A': (18, 1), 'LED3_A': (13, 1), 'PD_CFG1': (6, 1), 'SW_PGM': (7, 4)}
+PASS no GND via removed
