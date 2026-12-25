@@ -1,0 +1,14 @@
+PASS schematic: every pin has the same net as in r5m (761 pins)
+PASS board = schematic: 761 schematic pins, 635 with a net, mismatches 0 []
+PASS every board pad has the same net as in r5m (789 pads)
+PASS parts moved: ['J2', 'J3']; the other 159 parts (holes H1-H6, core socket J4 ...) are where they were
+PASS J3: (56.270, -22.150) -> (56.770, -22.150), rotation and side unchanged
+PASS J2: (8.571, -26.000) -> (6.571, -26.000), rotation and side unchanged
+PASS nets with changed tracks/vias (removed, added): {'+3V3': (6, 6), 'CC1': (1, 1), 'CC2': (5, 5), 'HPD_B': (5, 5), 'JTAG_TDI': (7, 9), 'M_AUX0': (2, 2), 'M_AUX1': (4, 2), 'M_AUX2': (4, 4), 'M_AUX3': (4, 2), 'M_CLK': (2, 2), 'M_D0': (2, 2), 'M_D1': (2, 2), 'M_D2': (2, 2), 'M_D3': (4, 2), 'M_D4': (4, 5), 'M_D5': (4, 2), 'M_D6': (2, 2), 'M_D7': (2, 2), 'M_DIR': (2, 2), 'M_EXT35': (3, 2), 'M_EXT37': (2, 2), 'M_EXT38': (2, 2), 'M_RDY': (2, 2), 'TAB_3V3': (6, 8), 'TAB_HVIN': (2, 3), 'TAB_RST': (2, 2), 'USB_DM': (12, 12), 'USB_DP': (7, 7), 'VBUS_PD': (3, 3)}
+PASS same layers and track widths on the changed nets
+INFO USB A side (A6/A7) J2 -> U17: D+ 16.97 -> 18.97 mm, D- 25.12 -> 27.12 mm, difference (D- minus D+) 8.16 -> 8.16 mm
+PASS USB length difference unchanged, A side (A6/A7)
+INFO USB B side (B6/B7) J2 -> U17: D+ 17.46 -> 19.46 mm, D- 26.38 -> 28.38 mm, difference (D- minus D+) 8.92 -> 8.92 mm
+PASS USB length difference unchanged, B side (B6/B7)
+INFO total copper: USB_DP 18.48 -> 20.48 mm, USB_DM 26.99 -> 28.99 mm, CC1 14.37 -> 16.37 mm, CC2 15.83 -> 16.66 mm
+INFO J3 pin 1: (53.731, -22.149) -> (54.229, -22.149); from H3 dx 2.67 -> 3.17, from H4 dx 2.67 -> 3.17
