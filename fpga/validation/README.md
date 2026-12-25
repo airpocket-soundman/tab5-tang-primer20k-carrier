@@ -1,5 +1,10 @@
 # Dock GFX診断の検証記録
 
+## r5l 基板の USB 単体試験（2026-12-25）
+
+[結果と台本](r5l-usb-bringup-2026-12-25/README.md)。JTAG、信号線57本の短絡、DDR3全容量、HDMI 720p60は合格。
+1.08 Gbps以上のHDMIは映らず、原因は未特定。12V、Tab5との接続、電圧は未確認。
+
 ## GPU LABと8bit DMA（2026-11-03）
 
 [最終実機記録](gpu-lab-final-2026-11-03.json)には、FPGA/Tab5バイナリのハッシュ、
