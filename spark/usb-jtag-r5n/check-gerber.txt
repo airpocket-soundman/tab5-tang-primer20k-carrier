@@ -1,0 +1,29 @@
+== check_gerber
+copper islands 1245 | plated holes 860 | non-plated 10
+nets checked 167 | pads without copper 0 []
+OPEN nets (pads in separate copper groups): 0 {}
+SHORTS (different nets joined): 0 []
+different-net copper closer than 0.115 mm: 1 | smallest 0.038 [('F', 0.038, ['GND'], [], (87.2, 53.79))]
+  of these below 0.100 mm: 1
+copper to board edge, minimum (mm): 0.3
+top SMD pads 682 | without mask opening: 0 []
+parts with an SMD pad without paste: []
+vias 380 | vias with a mask opening at the centre: 10
+== check_maskdam
+mask openings 779 | openings shared by different nets: 0 []
+== gap_exact .gtl
+region edges 15218 | tracks 2133
+most common track-to-fill gaps (mm): [(0.254, 434), (0.253, 268), (0.257, 257), (0.252, 204), (0.255, 44), (0.055, 41), (0.03, 13), (0.293, 9)]
+smallest: [(0.0115, (76.0, 14.2), 0.127), (0.0117, (76.0, 16.0), 0.127), (0.0288, (76.0, 24.5), 0.127), (0.0299, (114.75, 55.5), 0.127), (0.0299, (114.75, 58.5), 0.127)]
+== gap_exact .g1
+region edges 10449 | tracks 126
+most common track-to-fill gaps (mm): []
+smallest: []
+== gap_exact .g2
+region edges 9715 | tracks 668
+most common track-to-fill gaps (mm): [(0.254, 231), (0.252, 127), (0.253, 62), (0.257, 38), (0.256, 12), (0.255, 12), (0.35, 6), (0.357, 2)]
+smallest: [(0.2515, (52.8, 60.2), 0.25), (0.2515, (52.9, 60.0), 0.25), (0.2516, (37.875, 34.75), 0.127), (0.2516, (37.925, 34.775), 0.127), (0.2516, (76.55, 60.6), 0.127)]
+== gap_exact .gbl
+region edges 8406 | tracks 449
+most common track-to-fill gaps (mm): [(0.254, 191), (0.252, 66), (0.253, 58), (0.257, 40), (0.255, 12), (0.256, 8), (0.458, 2), (0.406, 2)]
+smallest: [(0.2516, (41.025, 31.675), 0.127), (0.2516, (41.075, 31.65), 0.127), (0.2516, (49.775, 20.475), 0.127), (0.2516, (49.825, 20.45), 0.127), (0.2517, (36.938, 51.869), 0.127)]
