@@ -1,6 +1,6 @@
-"""SRAM に書いた試験回路の結果を読む。不合格なら終了コード 1。
+"""SRAM に書いた試験回路の結果を読む。不合格なら終了コード 1、判定できなければ 2。
 
-python measure.py jtag    通信の誤り (どの回路でもよい)
+python measure.py jtag    速さごとの通信の誤り (どの回路でもよい)
 python measure.py io      信号線の短絡とクロック
 python measure.py ddr     DDR3 (約45秒。書き込みの直後に動かす)
 python measure.py hdmi    フレーム数、モニターの検出、EDID
@@ -14,9 +14,14 @@ from jtag import ER2, IDCODE, Jtag
 
 
 def jtag(j):
-    bad = sum(j.read(0x11, 4) != IDCODE for _ in range(1000))
-    print("IDCODE 1000回、誤り %d 回 (TCK 1 MHz)" % bad)
-    return not bad
+    good = True
+    for div in (299, 29, 5, 2, 1, 0):  # 30/(div+1) MHz
+        j.speed(div)
+        bad = sum(v != IDCODE for _ in range(5) for v in j.idcodes(200))
+        print("TCK %4.1f MHz、1000回のうち誤り %d 回" % (30 / (div + 1), bad), "" if div else "(参考。合否に入れない)")
+        good = good and (not bad or not div)
+    j.speed(29)
+    return good
 
 
 def io(j):
@@ -64,7 +69,12 @@ def ddr(j):
             last = st
             seen.add(st)
         if st in (6, 7):
-            return st == 7 and not v >> 3 & 1 and {3, 4, 5} <= seen
+            if st == 6 or v >> 3 & 1:
+                return False
+            if {3, 4, 5} <= seen:
+                return True
+            print("照合を途中から見たので判定できない。回路を書き直した直後に動かす")
+            return None
         time.sleep(.05)
     print("時間切れ")
     return False
@@ -99,7 +109,8 @@ def hdmi(j):
     a, t = get(), time.perf_counter()
     time.sleep(2)
     b, dt = get(), time.perf_counter() - t
-    print("PLL %d、モニター検出 %s、毎秒 %.2f 枚" % (b >> 3 & 1, not b >> 2 & 1, ((b >> 16) - (a >> 16)) % 65536 / dt))
+    lock, hpd, fps = b >> 3 & 1, not b >> 2 & 1, ((b >> 16) - (a >> 16)) % 65536 / dt
+    print("PLL %d、モニター検出 %s、毎秒 %.2f 枚" % (lock, hpd, fps))
     line(1, 1), start()
     ok = write(0xA0) and write(0)
     start()
@@ -112,7 +123,7 @@ def hdmi(j):
         d = e[54:72]
         print("推奨の解像度 %d x %d" % (d[2] | (d[4] >> 4) << 8, d[5] | (d[7] >> 4) << 8))
     print("映像が正しいかは画面を見て確かめる")
-    return ok and bool(b >> 3 & 1)
+    return ok and bool(lock) and hpd and 55 < fps < 61
 
 
 if __name__ == "__main__":
@@ -124,5 +135,5 @@ if __name__ == "__main__":
         good = tests[sys.argv[1]](link)
     finally:
         link.close()
-    print("合格" if good else "不合格")
-    raise SystemExit(not good)
+    print("判定できない" if good is None else "合格" if good else "不合格")
+    raise SystemExit(2 if good is None else not good)

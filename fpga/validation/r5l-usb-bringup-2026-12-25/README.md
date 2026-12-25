@@ -7,7 +7,7 @@ Tab5 と 12V はつないでいない。基板の設計はブランチ `claude/r
 
 | 項目 | 結果 |
 |---|---|
-| USB からの JTAG | FT232H を認識、IDCODE `0x0000081B`。TCK 0.1〜20 MHz の6点で各1,000回読み、誤り0。30 MHz では1ビットずれて読めない |
+| USB からの JTAG | FT232H を認識、IDCODE `0x0000081B`。TCK 0.1、1、5、10、15 MHz で各1,000回読み、誤り0。次に速い 30 MHz では1ビットずれて読めない(分周の都合で、間の速さは作れない) |
 | FPGA への書き込み | SRAM へ成功(STATUS `0x00006020`、DONE)。フラッシュには書いていない |
 | クロック | 27.00 MHz(PC の時計との比較) |
 | 信号線57本(`pins.csv`) | 互いの短絡なし、Low への固着なし |
@@ -38,7 +38,7 @@ Tab5 と 12V はつないでいない。基板の設計はブランチ `claude/r
 
 - 電圧の実測、12V での動作、Tab5 との接続
 - 信号線の断線。短絡の試験は FPGA の足を内側から見るだけで、コネクタの先まで届いているかは分からない(LED、SW1、HDMI で使った線は動作で確認)
-- DDR3 の余裕。試験回路は 100 MHz に対して最大 98.2 MHz(最悪条件の計算、違反20か所、最悪 −0.18 ns)で、室温の1枚で合格しただけ
+- DDR3 の余裕。試験回路は 100 MHz に対して最大 99.0 MHz(最悪条件の計算、違反2か所、最悪 −0.10 ns)で、室温の1枚で合格しただけ
 - 別の個体、温度による違い
 
 ## やり直し方
@@ -52,13 +52,15 @@ programmer_cli --device GW2A-18C --operation_index 2 --frequency 2.5MHz --fsFile
 python measure.py jtag | io | ddr | hdmi
 ```
 
-- `--operation_index 2` は SRAM への書き込みで、電源を切ると消える。5以上はフラッシュを書き換えるので使わない
+- `--operation_index 2` は SRAM への書き込みで、電源を切ると消える。ほかの番号にはフラッシュを書き換える物があるので、書き込みには2だけを使う
+- `measure.py ddr` は、書き込みの直後に動かす。照合を途中から見ると「判定できない」と出る
 - FTDI の機器は1台だけつなぐ
 - HDMI の色は左から白、黄、水色、緑、紫、赤、青、黒。赤(D2)は基板で P/N が逆なので、`hdmi_top.v` で10ビット全部を反転している
 - TMDS の符号化は `iverilog -g2012 -o tb.vvp tb_tmds_enc.v tmds_enc.v` のあと `vvp tb.vvp` で検算する(55,612件で不一致0)
 
 DDR3 は Sipeed の [TangPrimer-20K-example](https://github.com/sipeed/TangPrimer-20K-example)(`e469df4`)の `DDR-test` を使う。IP を含むので、ここには置かない。
 `build.py` が写しを作り、結果を JTAG で読めるようにする。公式の `tester.v` は2回目に反転データを使うはずが、`rng_inv<=rng_i` のため1回目と同じ値になるので、`~rng_i` に直している。
+また、照合の最後の1語が違っても元の回路では状態が上書きされて分からないので、`error_bit` に残すようにしている。
 
 使った道具は Gowin Education V1.9.11.03(合成)と Programmer 1.9.12.04(書き込み)。
 この台本で作り直した回路(信号線、DDR3、720p)で、`measure.py` の合格を実機で確かめた。480p は、目視に使った回路と中身が同じ。

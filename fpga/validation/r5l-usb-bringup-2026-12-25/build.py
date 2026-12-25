@@ -66,9 +66,10 @@ def ddr(d, src):
     t = swap(read("tester.v"), "    output wire txp\n  );", "    output wire txp,\n    output wire [63:0] dbg\n  );\n  reg [15:0] fails;")
     t = swap(t, "rng_inv<=rng_i;", "rng_inv<=~rng_i;")  # 元は反転していない
     t = swap(t, "    error_bit<=1'b0;\n  end else begin", "    error_bit<=1'b0; fails<=0;\n  end else begin")
+    # 最後の1語の不一致は、後ろの代入が work_state を上書きして消える。error_bit に残す
     for w in ("rng", "rng_inv"):
         at = t.index("work_state<=WORK_CHECK_FAIL;", t.index(f"if(read_buf_s1!={w})begin"))
-        t = t[:at] + f"fails<=read_buf_s1[15:0]^{w}[15:0]; " + t[at:]
+        t = t[:at] + f"error_bit<=1'b1; fails<=read_buf_s1[15:0]^{w}[15:0]; " + t[at:]
     at = t.rindex("endmodule")
     t = t[:at] + ("assign dbg={fails,3'd0,work_state[2],time_counter[31:20],int_app_addr,ddr_size,"
                   "error_bit,init_calib_complete,work_state[1:0]};\n") + t[at:]

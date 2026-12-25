@@ -44,6 +44,10 @@ class Jtag:
             out += b.raw[:k.value]
         return out
 
+    def speed(self, div):
+        """TCK を 30/(div+1) MHz にする"""
+        self._w([0x86, div & 255, div >> 8])
+
     def _reset(self):
         self._w([0x4B, 5, 0x1F])
 
@@ -54,6 +58,14 @@ class Jtag:
         self._ir(ir)
         self._w([0x4B, 2, 0x01, 0x39, nbytes - 1, 0] + [0] * nbytes + [0x4B, 2, 0x03, 0x87])
         return int.from_bytes(self._r(nbytes), "little")
+
+    def idcodes(self, n):
+        """IDCODE を n 回続けて読む"""
+        self._reset()
+        self._ir(0x11)
+        self._w([0x4B, 2, 0x01, 0x39, 3, 0, 0, 0, 0, 0, 0x4B, 2, 0x03] * n + [0x87])
+        b = self._r(4 * n)
+        return [int.from_bytes(b[i:i + 4], "little") for i in range(0, 4 * n, 4)]
 
     def write32(self, ir, x):
         b = x.to_bytes(4, "little")
