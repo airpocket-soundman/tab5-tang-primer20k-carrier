@@ -1,6 +1,6 @@
 """r5l: add orientation marks on F.SilkS for the parts that had no silkscreen at all (KiCad python).
 
-Follow-up to the JLCPCB request (order SMT026120761044_Y42, "no polarity marks on the silkscreen").
+Follow-up to the JLCPCB request (order number withheld, "no polarity marks on the silkscreen").
 Diodes (KiCad pad 1 = cathode) get a bar beyond the cathode pad; ICs and transistors get a dot next to
 pin 1. C1/C7 already have '+' (add_polarity_silk.py). A mark is only placed where it is clear of pads
 and of other silkscreen, outside every part body (so it stays visible after assembly) and closer to
