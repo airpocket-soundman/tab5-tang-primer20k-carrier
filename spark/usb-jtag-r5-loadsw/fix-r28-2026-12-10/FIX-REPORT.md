@@ -1,5 +1,7 @@
 # FIX-REPORT — r5l: R28 relocation to clear the J4 (SODIMM socket) bracket
 
+> **Note (2026-12-26): do not order r5l again.** On the real SW4 the common pins are 3 and 6; the r5l wiring assumes 4 and 5, so the board does not start from 12V in RUN. The re-ordering steps below are a record from 2026-12-10 and must not be followed. The corrected version is [r5n](../../usb-jtag-r5n/README.md) (not built yet; background in [r5m](../../usb-jtag-r5m/README.md)).
+
 Date: 2026-12-10. Board: `tab5-fpga-carrier-r5l` (repo `airpocket-soundman/tab5-tang-primer20k-carrier`,
 branch `claude/r5-ovp-switch`, `spark/usb-jtag-r5-loadsw/`).
 Problem (JLCPCB DFM, order SMT026120761044_Y42): J4 (DDR3 SODIMM socket XDAP-4042044-20401,
