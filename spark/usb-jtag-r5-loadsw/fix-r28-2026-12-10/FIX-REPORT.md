@@ -4,7 +4,7 @@
 
 Date: 2026-12-10. Board: `tab5-fpga-carrier-r5l` (repo `airpocket-soundman/tab5-tang-primer20k-carrier`,
 branch `claude/r5-ovp-switch`, `spark/usb-jtag-r5-loadsw/`).
-Problem (JLCPCB DFM, order SMT026120761044_Y42): J4 (DDR3 SODIMM socket XDAP-4042044-20401,
+Problem (JLCPCB DFM, order number withheld): J4 (DDR3 SODIMM socket XDAP-4042044-20401,
 LCSC C22471982) physically interferes with R28 (0603, 499 Ω, LCSC C23065, the HDMI_D2P_C → GND
 pull-down); both could not be mounted.
 

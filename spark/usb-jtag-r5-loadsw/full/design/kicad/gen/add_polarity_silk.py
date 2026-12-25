@@ -1,6 +1,6 @@
 """r5l: add '+' polarity marks on F.SilkS next to pad 1 (+) of C1 and C7 (KiCad python).
 
-JLCPCB (2026-12-09, order SMT026120761044_Y42) asked to confirm polarity because the silkscreen
+JLCPCB (2026-12-09, order number withheld) asked to confirm polarity because the silkscreen
 had no polarity marks. C1/C7 footprints carry no silkscreen; the LCSC footprints (C2983388,
 C242173) mark pad 1 as '+', the same as the KiCad pad 1 (VIN / BUCK_5V).
 D10/D11 (PESD5V0U1BL, bidirectional; LCSC footprint SOD-882 '-BI') need no polarity mark.
